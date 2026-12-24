@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelling and dbt | Roberto Fernández</title>
+<meta name="description" content="How I work, area 4. Examples from company work and from my own projects">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+<a href="/">Home</a>
+<a href="/projects/">Projects</a>
+<a href="/how-i-work/">How I work</a>
+<a href="/about.html">About</a>
+<a href="/#contact">Contact</a>
+</div></nav>
+<main class="wrap">
+<article class="page">
+<h1>Modelling and dbt</h1>
+<p class="meta">How I work, area 4. Examples from company work and from my own projects</p>
+<h3>How do you replace legacy SQL with dbt?</h3>
+<p>I clean up first. At an online education group I audited the slow views, rewrote nested subqueries as CTEs and removed what was not used. Only then did we move the logic to dbt, so we did not copy old problems into new models.</p>
+<h3>How do you organize the layers?</h3>
+<p>Bronze stays close to the source. Silver cleans and joins. Gold holds the business logic and the final aggregations that reports read. In that team, each person built all three layers for their own area.</p>
+<h3>What has to be true before a model goes to production?</h3>
+<p>It has tests, and its documentation makes sense to someone without the business context. In our team, two data engineers reviewed each pull request at first, and later one.</p>
+<h3>When do you use an incremental model?</h3>
+<p>When the table is large and most rows no longer change, so rebuilding it every time wastes compute. It needs a reliable unique key and a plan for late data. I use a full refresh when the logic changes. You can see this in my <a href="https://github.com/robertofernandezmartinez/dbt-retail">retail project</a>.</p>
+<h3>When do you use SCD Type 2?</h3>
+<p>When a report needs the value that was valid at the time, such as the price of a product on the day it was sold. Each version of the row has a start date and an end date. The retail project has an example with products.</p>
+<h3>Which tests do you write?</h3>
+<p>I start with standard tests on keys, nulls and accepted values. I then add tests for business rules where a wrong number would affect a decision.</p>
+<p style="margin-top:36px"><a href="/how-i-work/">All areas</a></p>
+</article>
+</main>
+</body>
+</html>
