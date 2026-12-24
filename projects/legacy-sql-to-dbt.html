@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From legacy SQL to dbt | Roberto Fernández</title>
+<title>Building dbt from scratch | Roberto Fernández</title>
 <meta name="description" content="Company work, online education group. dbt, SQL, AWS, Git">
 <link rel="stylesheet" href="/style.css">
 </head>
@@ -17,18 +17,23 @@
 </div></nav>
 <main class="wrap">
 <article class="page">
-<h1>From legacy SQL to dbt</h1>
+<h1>Building dbt from scratch</h1>
 <p class="meta">Company work, online education group. dbt, SQL, AWS, Git</p>
 <h2>Problem</h2>
-<p>Reporting for the whole company depended on hundreds of SQL views with nested subqueries. They were slow, and it was hard to know what each one did.</p>
-<h2>What I did</h2>
+<p>Reporting for the whole company depended on hundreds of SQL views with nested subqueries. They had grown one by one, without a star schema behind them. They were slow, and it was hard to know what each one did.</p>
+<h2>First stage: refactoring the views</h2>
 <ul>
-<li>I audited the slow views, rewrote the subqueries as CTEs and removed the views nobody needed.</li>
-<li>The team then adopted dbt, and I built Bronze, Silver and Gold models for Marketing and Revenue Ops reporting.</li>
+<li>I audited the slow views and rewrote the nested subqueries as CTEs.</li>
+<li>I removed the views nobody needed and documented the rest.</li>
+</ul>
+<h2>Second stage: dbt from scratch</h2>
+<ul>
+<li>The team chose dbt, and I built a Medallion architecture with Bronze, Silver and Gold models for Marketing and Revenue Ops reporting.</li>
+<li>I moved the business logic into the models and defined new KPIs there.</li>
 <li>I added tests and documentation. Every change went through a pull request.</li>
 </ul>
 <h2>Result</h2>
-<p>Hundreds of views became dozens of documented models. Reports in Qlik and QuickSight ran faster, and new KPIs were defined in the models.</p>
+<p>Hundreds of views became dozens of documented models. Reports in Qlik and QuickSight ran faster, and the business logic was in one place.</p>
 <p><a href="/how-i-work/modelling-and-dbt.html">How I work with modelling and dbt</a></p>
 <p style="margin-top:36px"><a href="/projects/">All projects</a></p>
 </article>
