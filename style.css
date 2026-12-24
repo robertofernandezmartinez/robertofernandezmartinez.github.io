@@ -40,3 +40,15 @@ dd{margin:0}
 .page li{margin-bottom:8px}
 .page h3{margin-top:26px}
 .page h2.t{font-size:18px;margin:0 0 4px}
+.page.wide{max-width:none}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px}
+.cards.three{grid-template-columns:repeat(3,1fr)}
+.card{position:relative;border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;font-size:15px;line-height:1.5}
+.card h2,.card h3{display:flex;gap:10px;align-items:flex-start;font-size:16px;line-height:1.4;margin:0 0 8px}
+.card svg{width:22px;height:22px;flex:none;fill:var(--soft)}
+.card p{margin:0 0 6px}
+.card .meta{margin:auto 0 0;padding-top:8px;font-size:13px}
+.card.one h2 a::after,.card.one h3 a::after{content:"";position:absolute;inset:0}
+.card.one:hover{border-color:var(--link)}
+@media (max-width:760px){.cards.three{grid-template-columns:1fr}}
+@media (max-width:600px){.cards{grid-template-columns:1fr}}
